@@ -6,7 +6,7 @@ Before using any data for predictive modelling, it is necessary to perform some 
 
 1. Remove rows with SMILES that cannot be parsed by RDKit (if the SMILES is unable to be rendered as a *mol* object).
 2. Entries with multiple SMILES should be removed. This can be done by simply checking the presence of a dot (.). Many experimental property measurements are performed on the neutral, de-salted form of the molecule. Including salts in the training data could lead to inconsistencies with how the experimental data was measured and reported.
-3. OPTIONAL: Depending upon the applicability domain, remove large molecules such as peptides and macrocycles using a simple MW threshold of ~1000.
+3. **$${\color{orange}OPTIONAL}$$**: Depending upon the applicability domain, remove large molecules such as peptides and macrocycles using a simple MW threshold of ~1000.
 4. Remove entries with unwanted chemical matter such as inorganics, reactive compounds, PAINS.
 5. Remove duplicates based on unique inchi key. If the duplicate molecules have different assay readouts using the same protocol or are from the same lab, then these values can be averaged.
 6. Convert regression values on exponential scale to their log values.
