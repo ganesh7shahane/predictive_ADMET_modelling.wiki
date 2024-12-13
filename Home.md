@@ -18,10 +18,7 @@ One of the key concerns is to how to validate the performance of a predictive mo
 
 One would certainly expect a trained model to produce very good results on data that is similar to the training set. The issue of data leakage becomes a problem when a model that appears accurate on some benchmark dataset performs poorly on new data that are actually different from the training set; in other words, the model does not generalise, likely because it has not modelled the true relationship between the variables, but rather remembered hidden associations present in the data.
 
-<aside>
-<img src="/icons/report_red.svg" alt="/icons/report_red.svg" width="40px" /> With data leakage, the performance of a model will very likely be overestimated and not be representative of real-world performance on unseen data, which undermines user confidence in the model.
-
-</aside>
+> With data leakage, the performance of a model will very likely be overestimated and not be representative of real-world performance on unseen data, which undermines user confidence in the model.
 
 Fortunately, there are python packages out there such as [splito](https://splito-docs.datamol.io/stable/index.html) and [molpipeline](https://github.com/basf/MolPipeline/blob/main/notebooks/02_scaffold_split_with_custom_estimators.ipynb) that can easily perform the task of scaffold-based splitting into train and test sets to avoid data leakage. The way to do that can be [[found here](https://www.notion.so/Train-Test-Splits-10be669a0a74803e926ffd33a9ada166?pvs=21)](https://www.notion.so/Train-Test-Splits-10be669a0a74803e926ffd33a9ada166?pvs=21).
 
