@@ -1,7 +1,5 @@
 Here, I discuss some of the best practices and points to consider when one is embarking on experiments involving machine learning for predictive modelling in small molecule drug discovery.
 
-<code style="color : darkorange">hello world</code>
-
 # Perform basic sanitation and standardisation checks on data
 
 Before using any data for predictive modelling, it is necessary to perform some basic sanitation and standardisation checks on it in the order as follows:
