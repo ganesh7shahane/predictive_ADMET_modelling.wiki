@@ -20,13 +20,13 @@ One would certainly expect a trained model to produce very good results on data 
 
 > With data leakage, the performance of a model will very likely be overestimated and not be representative of real-world performance on unseen data, which undermines user confidence in the model.
 
-Fortunately, there are python packages out there such as [splito](https://splito-docs.datamol.io/stable/index.html) and [molpipeline](https://github.com/basf/MolPipeline/blob/main/notebooks/02_scaffold_split_with_custom_estimators.ipynb) that can easily perform the task of scaffold-based splitting into train and test sets to avoid data leakage. The way to do that can be [[found here](https://www.notion.so/Train-Test-Splits-10be669a0a74803e926ffd33a9ada166?pvs=21)](https://www.notion.so/Train-Test-Splits-10be669a0a74803e926ffd33a9ada166?pvs=21).
+Fortunately, there are python packages out there such as [splito](https://splito-docs.datamol.io/stable/index.html) and [molpipeline](https://github.com/basf/MolPipeline/blob/main/notebooks/02_scaffold_split_with_custom_estimators.ipynb) that can easily perform the task of scaffold-based splitting into train and test sets to avoid data leakage. The way to do that can be [found here](https://www.notion.so/Train-Test-Splits-10be669a0a74803e926ffd33a9ada166?pvs=21).
 
-According to [[Rich et al](https://doi.org/10.1021/acsmedchemlett.4c00290)](https://doi.org/10.1021/acsmedchemlett.4c00290) and [[Guo et al](https://arxiv.org/abs/2406.00873)](https://arxiv.org/abs/2406.00873) however, scaffold splitting can still overestimate how well a model will perform, as molecules with different chemical scaffolds can still be quite similar, leading to unrealistically high similarities between training and test sets.
+According to [Rich et al](https://doi.org/10.1021/acsmedchemlett.4c00290) and [Guo et al](https://arxiv.org/abs/2406.00873) however, scaffold splitting can still overestimate how well a model will perform, as molecules with different chemical scaffolds can still be quite similar, leading to unrealistically high similarities between training and test sets.
 
-Hence [[Rich et al](https://doi.org/10.1021/acsmedchemlett.4c00290)](https://doi.org/10.1021/acsmedchemlett.4c00290) suggests a temporal or time splitting of training and testing sets as time splits simulate real usage in which a model trained on all data up to a certain date is used prospectively.
+Hence [Rich et al](https://doi.org/10.1021/acsmedchemlett.4c00290) suggests a temporal or time splitting of training and testing sets as time splits simulate real usage in which a model trained on all data up to a certain date is used prospectively.
 
-According to [[Guo et al](https://arxiv.org/pdf/2406.00873)](https://arxiv.org/pdf/2406.00873) however, clustering splits are the best way to prevent leakages.
+According to [Guo et al](https://arxiv.org/pdf/2406.00873) however, clustering splits are the best way to prevent leakages.
 
 # Model training and re-training
 
@@ -36,9 +36,9 @@ As per Rich et al, the following are the best ways to train models to get the mo
 
 - Fine-tuned ADME models trained with combined local and global data perform better than those trained with local or global data alone. Ideally, models initially developed using a curated global datasets should then be fine-tuned by adding relevant project data.
     
-    This is further confirmed by a separate study on 10 ADME assays and ~330K compounds by [[Di Lascio et al (2023)](https://pubs.acs.org/doi/10.1021/acs.molpharmaceut.2c00962)](https://pubs.acs.org/doi/10.1021/acs.molpharmaceut.2c00962) where global models consistantly outperformed local ones with a performance improvement between 3% and 25%.
+    This is further confirmed by a separate study on 10 ADME assays and ~330K compounds by [Di Lascio et al (2023)](https://pubs.acs.org/doi/10.1021/acs.molpharmaceut.2c00962) where global models consistantly outperformed local ones with a performance improvement between 3% and 25%.
     
-- During any lead optimisation campaign, frequent model re-training with new SAR datasets boosts model performance while helping the models to adjust to activity cliffs. Such a process is termed as **transfer learning**.
+- During any lead optimisation campaign, frequent model re-training with new SAR datasets boosts model performance while helping the models to adjust to activity cliffs. Such a process is termed as {\color{orange}transfer learning}.
     
     ![Using transfer learning to adapt a global model towards a specific local problem](https://prod-files-secure.s3.us-west-2.amazonaws.com/30473599-d5e6-44ad-ad4f-bcd56f6f2585/8b5a0109-e630-4498-9165-f1054b55055f/Screenshot_2024-12-06_at_08.51.08.png)
     
