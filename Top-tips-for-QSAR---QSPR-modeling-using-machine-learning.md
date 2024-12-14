@@ -38,7 +38,7 @@ As per Rich et al, the following are the best ways to train models to get the mo
     
     This is further confirmed by a separate study on 10 ADME assays and ~330K compounds by [Di Lascio et al (2023)](https://pubs.acs.org/doi/10.1021/acs.molpharmaceut.2c00962) where global models consistantly outperformed local ones with a performance improvement between 3% and 25%.
     
-- During any lead optimisation campaign, frequent model re-training with new SAR datasets boosts model performance while helping the models to adjust to activity cliffs. Such a process is termed as {\color{orange}transfer learning}.
+- During any lead optimisation campaign, frequent model re-training with new SAR datasets boosts model performance while helping the models to adjust to activity cliffs. Such a process is termed as $${\color{orange}transfer \space learning}$$.
     
     ![Using transfer learning to adapt a global model towards a specific local problem](https://prod-files-secure.s3.us-west-2.amazonaws.com/30473599-d5e6-44ad-ad4f-bcd56f6f2585/8b5a0109-e630-4498-9165-f1054b55055f/Screenshot_2024-12-06_at_08.51.08.png)
     
@@ -51,10 +51,7 @@ It is usually the case that chemists want to know why a particular model is maki
 
 In other words, models should not only provide a predicted assay value but additional relevant information such as atom-level visualisations indicating important regions of the molecule for a given property.
 
-<aside>
-<img src="/icons/report_red.svg" alt="/icons/report_red.svg" width="40px" /> The ability to interpret a model depends on the machine learning method used and the input data. Interpretation is usually easier for non-neural network methods, as these have feature sets more amenable to direct meaningful interpretation and generally have fewer learnable parameters.
-
-</aside>
+> The ability to interpret a model depends on the machine learning method used and the input data. Interpretation is usually easier for non-neural network methods, as these have feature sets more amenable to direct meaningful interpretation and generally have fewer learnable parameters.
 
 - In the case of some other model types, say, a simple linear regression model, the parameter assigned to each input feature gives a direct indication of how that feature affects the prediction.
 - If one is using fingerprints as features, it is possible to asses importance of atoms to a prediction using a fingerprint by masking the atoms. If the prediction with the "masked" atom is similar to the prediction with the original molecule, that atom has little impact on the prediction. On the other hand, if masking the atom makes a large change in the prediction,  that atom can be considered as important. The importance of atoms can then be projected on to the chemical structure.
@@ -68,7 +65,7 @@ As a very rough guideline, when only small amounts of data (hundreds of or a few
 
 When larger quantities are available (a few tens of thousands of data points), one can start to consider more highly parameterized models such as deep neural networks.
 
-For a more robust discussion, refer to [[this post.](https://www.notion.so/Choosing-classical-ML-methods-for-property-prediction-02d8e59a1365480da473524f577ad7b4?pvs=21)](https://www.notion.so/Choosing-classical-ML-methods-for-property-prediction-02d8e59a1365480da473524f577ad7b4?pvs=21)
+For a more robust discussion, refer to [this post.](https://www.notion.so/Choosing-classical-ML-methods-for-property-prediction-02d8e59a1365480da473524f577ad7b4?pvs=21)
 
 # Be wary of high performance accuracy on test sets
 
